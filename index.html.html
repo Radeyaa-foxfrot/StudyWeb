@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Study Web - Platform Belajar Raja</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+          },
+          colors: {
+            calmbg: '#F4F7F5',
+            calmcard: '#FFFFFF',
+            calmtext: '#1E293B',
+            calmmuted: '#64748B',
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'fade-in': 'fadeIn 0.4s ease-out forwards',
+            'float-slow': 'floatSlow 4.5s ease-in-out infinite',
+            'bounce-soft': 'bounceSoft 2.5s infinite',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(22px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-7px)' },
+            },
+            bounceSoft: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-4px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F7F5;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.35) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(254, 215, 170, 0.32) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(187, 247, 208, 0.32) 0px, transparent 55%);
+      background-attachment: fixed;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDF2EF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .subject-btn {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .subject-btn:hover {
+      transform: translateX(6px) translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+    .subject-btn:active {
+      transform: scale(0.99);
+    }
+
+    .calc-btn {
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+    .calc-btn:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-teal-200 selection:text-teal-900">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-teal-200 group-hover:rotate-6 transition-transform">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl text-slate-800 tracking-tight block leading-none">My Study Web</span>
+          <span class="text-[11px] font-medium text-teal-600 hidden sm:block">Ruang Belajar Raja</span>
+        </div>
+      </button>
+
+      <!-- Quick Nav Links -->
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </button>
+        <button onclick="navigateTo('materi')" id="nav-materi" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Materi</span>
+        </button>
+        <button onclick="navigateTo('tugas')" id="nav-tugas" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Tugas</span>
+        </button>
+        <button onclick="navigateTo('plan')" id="nav-plan" class="nav-pill px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span class="hidden xs:inline sm:inline">Study Plan</span>
+          <span class="xs:hidden sm:hidden">Plan</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-container" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Dynamic Views Injected Here -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-10">
+    <p>My Study Web • Dibuat khusus untuk menemani perjalanan belajar <span class="font-semibold text-teal-600">Raja</span> ✨</p>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (No browser confirm/alert) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 animate-fade-in-up">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 id="confirm-title" class="font-display font-bold text-lg text-slate-800 mb-1">Konfirmasi Hapus</h3>
+      <p id="confirm-message" class="text-sm text-slate-500 mb-6">Apakah kamu yakin ingin menghapus item ini?</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-500 hover:bg-rose-600 shadow-md shadow-rose-200 transition">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATERIAL VIEWER MODAL -->
+  <div id="viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-fade-in-up">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="viewer-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-700">Teks</span>
+            <span id="viewer-date" class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i></span>
+          </div>
+          <h2 id="viewer-title" class="font-display font-bold text-xl sm:text-2xl text-slate-800">Judul Materi</h2>
+          <p id="viewer-chapter" class="text-sm font-medium text-slate-600 opacity-65">Nama Bab</p>
+        </div>
+        <button onclick="closeViewerModal()" class="w-10 h-10 rounded-2xl bg-white border border-slate-200 text-slate-500 hover:text-rose-500 hover:border-rose-200 flex items-center justify-center transition shrink-0">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="viewer-body" class="p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- Rendered content goes here -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <button id="viewer-edit-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 transition flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Materi
+        </button>
+        <button onclick="closeViewerModal()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCIENTIFIC CALCULATOR MODAL -->
+  <div id="calc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200/80 overflow-hidden animate-fade-in-up">
+      <!-- Calculator Header -->
+      <div class="px-5 py-3.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-teal-500 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base leading-tight">Kalkulator Scientific</h3>
+            <p class="text-[11px] text-white/80">Matematika • Fisika • Kimia</p>
+          </div>
+        </div>
+        <button onclick="closeCalculator()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/30 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Display Screen -->
+      <div class="p-4 bg-slate-900 text-white">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <button id="calc-mode-btn" onclick="toggleCalcMode()" class="px-2.5 py-0.5 rounded-lg bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 font-bold tracking-wider hover:bg-indigo-500/50 transition">
+            DEG
+          </button>
+          <span id="calc-history-preview" class="text-slate-400 truncate max-w-[230px] text-right font-mono">Siap menghitung</span>
+        </div>
+        <div id="calc-expression" class="text-right text-slate-300 text-sm font-mono min-h-[22px] overflow-x-auto whitespace-nowrap"></div>
+        <div id="calc-display" class="text-right text-3xl font-bold font-mono tracking-tight text-emerald-300 overflow-x-auto whitespace-nowrap mt-1">0</div>
+      </div>
+
+      <!-- Keypad -->
+      <div class="p-3.5 bg-slate-50 grid grid-cols-5 gap-1.5 text-xs sm:text-sm font-semibold">
+        <!-- Row 1: Scientific -->
+        <button onclick="calcInsert('sin(')" class="calc-btn py-2.5 rounded-xl bg-indigo-100/80 text-indigo-800 hover:bg-indigo-200">sin</button>
+        <button onclick="calcInsert('cos(')" class="calc-btn py-2.5 rounded-xl bg-indigo-100/80 text-indigo-800 hover:bg-indigo-200">cos</button>
+        <button onclick="calcInsert('tan(')" class="calc-btn py-2.5 rounded-xl bg-indigo-100/80 text-indigo-800 hover:bg-indigo-200">tan</button>
+        <button onclick="calcInsert('log(')" class="calc-btn py-2.5 rounded-xl bg-purple-100/80 text-purple-800 hover:bg-purple-200">log</button>
+        <button onclick="calcInsert('ln(')" class="calc-btn py-2.5 rounded-xl bg-purple-100/80 text-purple-800 hover:bg-purple-200">ln</button>
+
+        <!-- Row 2: Inverse & Powers -->
+        <button onclick="calcInsert('asin(')" class="calc-btn py-2.5 rounded-xl bg-indigo-100/80 text-indigo-800 hover:bg-indigo-200 text-xs">sin⁻¹</button>
+        <button onclick="calcInsert('acos(')" class="calc-btn py-2.5 rounded-xl bg-indigo-100/80 text-indigo-800 hover:bg-indigo-200 text-xs">cos⁻¹</button>
+        <button onclick="calcInsert('atan(')" class="calc-btn py-2.5 rounded-xl bg-indigo-100/80 text-indigo-800 hover:bg-indigo-200 text-xs">tan⁻¹</button>
+        <button onclick="calcInsert('^2')" class="calc-btn py-2.5 rounded-xl bg-purple-100/80 text-purple-800 hover:bg-purple-200">x²</button>
+        <button onclick="calcInsert('^')" class="calc-btn py-2.5 rounded-xl bg-purple-100/80 text-purple-800 hover:bg-purple-200">xʸ</button>
+
+        <!-- Row 3: Roots, Constants, Brackets -->
+        <button onclick="calcInsert('sqrt(')" class="calc-btn py-2.5 rounded-xl bg-teal-100/80 text-teal-800 hover:bg-teal-200">√</button>
+        <button onclick="calcInsert('pi')" class="calc-btn py-2.5 rounded-xl bg-teal-100/80 text-teal-800 hover:bg-teal-200">π</button>
+        <button onclick="calcInsert('e')" class="calc-btn py-2.5 rounded-xl bg-teal-100/80 text-teal-800 hover:bg-teal-200">e</button>
+        <button onclick="calcInsert('(')" class="calc-btn py-2.5 rounded-xl bg-slate-200/80 text-slate-700 hover:bg-slate-300">(</button>
+        <button onclick="calcInsert(')')" class="calc-btn py-2.5 rounded-xl bg-slate-200/80 text-slate-700 hover:bg-slate-300">)</button>
+
+        <!-- Row 4: 7 8 9 DEL AC -->
+        <button onclick="calcInsert('7')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">7</button>
+        <button onclick="calcInsert('8')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">8</button>
+        <button onclick="calcInsert('9')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">9</button>
+        <button onclick="calcBackspace()" class="calc-btn py-3 rounded-xl bg-amber-100 text-amber-800 hover:bg-amber-200"><i class="fa-solid fa-delete-left"></i></button>
+        <button onclick="calcClear()" class="calc-btn py-3 rounded-xl bg-rose-500 text-white hover:bg-rose-600">AC</button>
+
+        <!-- Row 5: 4 5 6 * / -->
+        <button onclick="calcInsert('4')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">4</button>
+        <button onclick="calcInsert('5')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">5</button>
+        <button onclick="calcInsert('6')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">6</button>
+        <button onclick="calcInsert('*')" class="calc-btn py-3 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200 text-base">×</button>
+        <button onclick="calcInsert('/')" class="calc-btn py-3 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200 text-base">÷</button>
+
+        <!-- Row 6: 1 2 3 + - -->
+        <button onclick="calcInsert('1')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">1</button>
+        <button onclick="calcInsert('2')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">2</button>
+        <button onclick="calcInsert('3')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">3</button>
+        <button onclick="calcInsert('+')" class="calc-btn py-3 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200 text-base">+</button>
+        <button onclick="calcInsert('-')" class="calc-btn py-3 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200 text-base">−</button>
+
+        <!-- Row 7: 0 . ! ANS = -->
+        <button onclick="calcInsert('0')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">0</button>
+        <button onclick="calcInsert('.')" class="calc-btn py-3 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100 text-base">.</button>
+        <button onclick="calcInsert('!')" class="calc-btn py-3 rounded-xl bg-teal-100/80 text-teal-800 hover:bg-teal-200">n!</button>
+        <button onclick="calcUseAns()" class="calc-btn py-3 rounded-xl bg-slate-200 text-slate-700 hover:bg-slate-300 text-xs">ANS</button>
+        <button onclick="calcEvaluate()" class="calc-btn py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:opacity-95 shadow-md shadow-teal-200 text-base font-bold">=</button>
+      </div>
+
+      <!-- Recent History Bar -->
+      <div class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span class="font-semibold text-slate-600"><i class="fa-solid fa-clock-rotate-left mr-1 text-teal-500"></i>Riwayat:</span>
+        <div id="calc-history-list" class="flex gap-2 overflow-x-auto max-w-[270px] py-0.5">
+          <span class="text-slate-400 italic">Belum ada perhitungan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA KONFIGURASI 14 KATEGORI PELAJARAN (URUTAN SESUAI PERMINTAAN)
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'matematika', name: 'Matematika', icon: 'fa-square-root-variable', bg: 'bg-sky-50', border: 'border-sky-200', iconBg: 'bg-sky-500', text: 'text-sky-900', badge: 'bg-sky-100 text-sky-700', hasCalc: true, desc: 'Aljabar, Kalkulus, Geometri & Statistika' },
+      { id: 'fisika', name: 'Fisika', icon: 'fa-atom', bg: 'bg-indigo-50', border: 'border-indigo-200', iconBg: 'bg-indigo-500', text: 'text-indigo-900', badge: 'bg-indigo-100 text-indigo-700', hasCalc: true, desc: 'Mekanika, Termodinamika, Gelombang & Listrik' },
+      { id: 'kimia', name: 'Kimia', icon: 'fa-flask-vial', bg: 'bg-purple-50', border: 'border-purple-200', iconBg: 'bg-purple-500', text: 'text-purple-900', badge: 'bg-purple-100 text-purple-700', hasCalc: true, desc: 'Stoikiometri, Ikatan Kimia, Larutan & Reaksi' },
+      { id: 'biologi', name: 'Biologi', icon: 'fa-dna', bg: 'bg-emerald-50', border: 'border-emerald-200', iconBg: 'bg-emerald-500', text: 'text-emerald-900', badge: 'bg-emerald-100 text-emerald-700', hasCalc: false, desc: 'Sel, Genetika, Ekosistem & Anatomi Makhluk Hidup' },
+      { id: 'bahasa-indonesia', name: 'Bahasa Indonesia', icon: 'fa-feather-pointed', bg: 'bg-rose-50', border: 'border-rose-200', iconBg: 'bg-rose-500', text: 'text-rose-900', badge: 'bg-rose-100 text-rose-700', hasCalc: false, desc: 'Sastra, Tata Bahasa, Esai & Literasi Kritis' },
+      { id: 'bahasa-inggris', name: 'Bahasa Inggris', icon: 'fa-earth-americas', bg: 'bg-blue-50', border: 'border-blue-200', iconBg: 'bg-blue-500', text: 'text-blue-900', badge: 'bg-blue-100 text-blue-700', hasCalc: false, desc: 'Grammar, Reading Comprehension & Academic Writing' },
+      { id: 'bahasa-sunda', name: 'Bahasa Sunda', icon: 'fa-masks-theater', bg: 'bg-teal-50', border: 'border-teal-200', iconBg: 'bg-teal-500', text: 'text-teal-900', badge: 'bg-teal-100 text-teal-700', hasCalc: false, desc: 'Aksara Sunda, Pupuh, Carpon & Budaya Parahyangan' },
+      { id: 'informatika', name: 'Informatika', icon: 'fa-laptop-code', bg: 'bg-cyan-50', border: 'border-cyan-200', iconBg: 'bg-cyan-600', text: 'text-cyan-900', badge: 'bg-cyan-100 text-cyan-700', hasCalc: false, desc: 'Algoritma, Pemrograman, Jaringan & Struktur Data' },
+      { id: 'geografi', name: 'Geografi', icon: 'fa-globe-asia', bg: 'bg-lime-50', border: 'border-lime-200', iconBg: 'bg-lime-600', text: 'text-lime-900', badge: 'bg-lime-100 text-lime-700', hasCalc: false, desc: 'Litosfer, Atmosfer, Hidrosfer & Kartografi' },
+      { id: 'sejarah', name: 'Sejarah', icon: 'fa-landmark', bg: 'bg-amber-50', border: 'border-amber-200', iconBg: 'bg-amber-500', text: 'text-amber-900', badge: 'bg-amber-100 text-amber-700', hasCalc: false, desc: 'Peradaban Nusantara, Pergerakan Nasional & Dunia' },
+      { id: 'ekonomi', name: 'Ekonomi', icon: 'fa-chart-line', bg: 'bg-orange-50', border: 'border-orange-200', iconBg: 'bg-orange-500', text: 'text-orange-900', badge: 'bg-orange-100 text-orange-700', hasCalc: false, desc: 'Mikroekonomi, Makroekonomi, Akuntansi & Pasar' },
+      { id: 'sosiologi', name: 'Sosiologi', icon: 'fa-people-group', bg: 'bg-fuchsia-50', border: 'border-fuchsia-200', iconBg: 'bg-fuchsia-500', text: 'text-fuchsia-900', badge: 'bg-fuchsia-100 text-fuchsia-700', hasCalc: false, desc: 'Interaksi Sosial, Struktur Masyarakat & Perubahan' },
+      { id: 'ppkn', name: 'PPKN', icon: 'fa-scale-balanced', bg: 'bg-red-50', border: 'border-red-200', iconBg: 'bg-red-500', text: 'text-red-900', badge: 'bg-red-100 text-red-700', hasCalc: false, desc: 'Pancasila, UUD 1945, Konstitusi & Kewarganegaraan' },
+      { id: 'pai', name: 'Pendidikan Agama Islam', icon: 'fa-mosque', bg: 'bg-emerald-50', border: 'border-teal-200', iconBg: 'bg-teal-600', text: 'text-teal-900', badge: 'bg-teal-100 text-teal-700', hasCalc: false, desc: 'Al-Qur\'an, Hadis, Akidah Akhlak, Fikih & Tarikh' },
+    ];
+
+    // =========================================================================
+    // 2. INDEXEDDB & LOCALSTORAGE PERSISTENCE LAYER
+    // =========================================================================
+    const DB_NAME = 'MyStudyWebDB';
+    const DB_VERSION = 1;
+    const FILE_STORE = 'material_files';
+    let dbInstance = null;
+
+    function initIndexedDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(FILE_STORE)) {
+            db.createObjectStore(FILE_STORE, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = (e) => {
+          console.error('IndexedDB Error:', e);
+          resolve(null);
+        };
+      });
+    }
+
+    async function saveFileToDB(id, fileBlob, fileName, fileType) {
+      if (!dbInstance) await initIndexedDB();
+      return new Promise((resolve, reject) => {
+        const tx = dbInstance.transaction(FILE_STORE, 'readwrite');
+        const store = tx.objectStore(FILE_STORE);
+        store.put({ id, blob: fileBlob, fileName, fileType });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getFileFromDB(id) {
+      if (!dbInstance) await initIndexedDB();
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(FILE_STORE, 'readonly');
+        const store = tx.objectStore(FILE_STORE);
+        const req = store.get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function deleteFileFromDB(id) {
+      if (!dbInstance) await initIndexedDB();
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(FILE_STORE, 'readwrite');
+        tx.objectStore(FILE_STORE).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    // LocalStorage Helpers
+    const STORAGE_KEYS = {
+      MATERIALS: 'msw_materials_v1',
+      TASKS: 'msw_tasks_v1',
+      PLANS: 'msw_study_plans_v1'
+    };
+
+    function getMaterials() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.MATERIALS)) || [];
+      } catch {
+        return [];
+      }
+    }
+    function setMaterials(data) {
+      localStorage.setItem(STORAGE_KEYS.MATERIALS, JSON.stringify(data));
+    }
+
+    function getTasks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.TASKS)) || [];
+      } catch {
+        return [];
+      }
+    }
+    function setTasks(data) {
+      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(data));
+    }
+
+    function getPlans() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.PLANS)) || [];
+      } catch {
+        return [];
+      }
+    }
+    function setPlans(data) {
+      localStorage.setItem(STORAGE_KEYS.PLANS, JSON.stringify(data));
+    }
+
+    // =========================================================================
+    // 3. STATE & NAVIGATION ROUTER (SINGLE TAB SPA)
+    // =========================================================================
+    let state = {
+      view: 'home', // 'home' | 'materi' | 'materi-subject' | 'materi-editor' | 'tugas' | 'tugas-subject' | 'plan'
+      selectedSubjectId: null,
+      editingMaterialId: null,
+      activeObjectUrls: []
+    };
+
+    function cleanupObjectUrls() {
+      state.activeObjectUrls.forEach(url => URL.revokeObjectURL(url));
+      state.activeObjectUrls = [];
+    }
+
+    function navigateTo(view, subjectId = null, editingMaterialId = null) {
+      cleanupObjectUrls();
+      state.view = view;
+      if (subjectId !== null) state.selectedSubjectId = subjectId;
+      state.editingMaterialId = editingMaterialId;
+      updateNavbarActive();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavbarActive() {
+      const pills = document.querySelectorAll('.nav-pill');
+      pills.forEach(el => {
+        el.classList.remove('bg-teal-500', 'text-white', 'shadow-sm');
+        el.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+
+      let activeId = 'nav-home';
+      if (state.view.startsWith('materi')) activeId = 'nav-materi';
+      else if (state.view.startsWith('tugas')) activeId = 'nav-tugas';
+      else if (state.view === 'plan') activeId = 'nav-plan';
+
+      const activeEl = document.getElementById(activeId);
+      if (activeEl) {
+        activeEl.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeEl.classList.add('bg-teal-500', 'text-white', 'shadow-sm');
+      }
+    }
+
+    // =========================================================================
+    // 4. REAL-TIME INDONESIAN CLOCK & DATE WIDGET
+    // =========================================================================
+    const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const BULAN_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    function formatIndonesianDateTimeNow() {
+      const now = new Date();
+      const hari = HARI_ID[now.getDay()];
+      const tanggal = now.getDate();
+      const bulan = BULAN_ID[now.getMonth()];
+      const tahun = now.getFullYear();
+      const jam = String(now.getHours()).padStart(2, '0');
+      const menit = String(now.getMinutes()).padStart(2, '0');
+      const detik = String(now.getSeconds()).padStart(2, '0');
+      return {
+        fullString: `${hari}, ${tanggal} ${bulan} ${tahun} • ${jam}:${menit}:${detik} WIB`,
+        dateOnly: `${hari}, ${tanggal} ${bulan} ${tahun}`,
+        timeOnly: `${jam}:${menit}:${detik}`,
+        savedTimestamp: `${tanggal} ${bulan} ${tahun}, ${jam}:${menit} WIB`
+      };
+    }
+
+    function formatDateIndo(isoDateStr) {
+      if (!isoDateStr) return '-';
+      const parts = isoDateStr.split('-');
+      if (parts.length !== 3) return isoDateStr;
+      const year = parseInt(parts[0], 10);
+      const month = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      const d = new Date(year, month, day);
+      const hari = HARI_ID[d.getDay()];
+      return `${hari}, ${day} ${BULAN_ID[month]} ${year}`;
+    }
+
+    function startLiveClock() {
+      setInterval(() => {
+        const clockEl = document.getElementById('live-clock-display');
+        const dateEl = document.getElementById('live-date-display');
+        if (clockEl && dateEl) {
+          const dt = formatIndonesianDateTimeNow();
+          dateEl.textContent = dt.dateOnly;
+          clockEl.textContent = `${dt.timeOnly} WIB`;
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 5. TOAST & CUSTOM CONFIRMATION DIALOG
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-600 text-white shadow-emerald-200'
+        : type === 'error'
+          ? 'bg-rose-600 text-white shadow-rose-200'
+          : 'bg-slate-800 text-white shadow-slate-300';
+      const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-sm font-medium animate-fade-in-up ${colors}`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS
+    // =========================================================================
+    function renderApp() {
+      const container = document.getElementById('app-container');
+      switch (state.view) {
+        case 'home':
+          container.innerHTML = renderHomeView();
+          break;
+        case 'materi':
+          container.innerHTML = renderMateriCategoriesView();
+          break;
+        case 'materi-subject':
+          container.innerHTML = renderMateriSubjectView();
+          break;
+        case 'materi-editor':
+          renderMateriEditorView(container);
+          break;
+        case 'tugas':
+          container.innerHTML = renderTugasCategoriesView();
+          break;
+        case 'tugas-subject':
+          container.innerHTML = renderTugasSubjectView();
+          break;
+        case 'plan':
+          container.innerHTML = renderStudyPlanView();
+          break;
+        default:
+          container.innerHTML = renderHomeView();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 1: HALAMAN MUKA / HOME
+    // -------------------------------------------------------------------------
+    function renderHomeView() {
+      const dt = formatIndonesianDateTimeNow();
+      const totalMateri = getMaterials().length;
+      const allTasks = getTasks();
+      const pendingTasks = allTasks.filter(t => !t.completed).length;
+      const allPlans = getPlans();
+      const pendingPlans = allPlans.filter(p => !p.completed).length;
+
+      return `
+        <div class="space-y-8 sm:space-y-10">
+          <!-- HERO WELCOME SECTION -->
+          <section class="relative overflow-hidden bg-white/90 rounded-[2rem] p-7 sm:p-12 shadow-xl shadow-slate-200/60 border border-white text-center animate-fade-in-up">
+            <!-- Decorative Pastel Blobs -->
+            <div class="absolute -top-12 -left-12 w-44 h-44 bg-teal-200/40 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-14 -right-12 w-52 h-52 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-2xl mx-auto">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200/70 text-teal-700 text-xs font-semibold mb-5 animate-float-slow">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>Platform Belajar Mandiri Interaktif</span>
+              </div>
+
+              <h1 class="font-display font-bold text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 tracking-tight mb-3">
+                My Study Web
+              </h1>
+
+              <p class="font-display font-medium text-lg sm:text-2xl text-slate-600 mb-7 animate-fade-in" style="animation-delay: 0.15s;">
+                Halo, <span class="text-teal-600 font-bold underline decoration-amber-300 decoration-4 underline-offset-4">Raja</span>! Siap untuk menuntut ilmu? ✨
+              </p>
+
+              <!-- LIVE REAL-TIME CLOCK & DATE WIDGET -->
+              <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-5 py-3 rounded-2xl bg-slate-50/90 border border-slate-200/80 shadow-inner">
+                <div class="flex items-center gap-2 text-slate-700 font-semibold text-sm sm:text-base">
+                  <i class="fa-regular fa-calendar-check text-teal-500"></i>
+                  <span id="live-date-display">${dt.dateOnly}</span>
+                </div>
+                <span class="hidden sm:inline text-slate-300">•</span>
+                <div class="flex items-center gap-2 text-indigo-600 font-bold font-mono text-sm sm:text-base bg-indigo-50 px-3 py-1 rounded-xl">
+                  <i class="fa-regular fa-clock text-indigo-500"></i>
+                  <span id="live-clock-display">${dt.timeOnly} WIB</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 MAIN NAVIGATION CARDS -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 animate-fade-in-up" style="animation-delay: 0.18s;">
+            <!-- Card 1: Halaman Materi -->
+            <button onclick="navigateTo('materi')" class="group text-left bg-white rounded-3xl p-6 sm:p-7 border border-sky-100 shadow-lg shadow-sky-100/50 hover:shadow-xl hover:shadow-sky-200/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-500 text-white flex items-center justify-center text-2xl shadow-md shadow-sky-200 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-600 border border-sky-100">
+                    14 Mapel • ${totalMateri} Materi
+                  </span>
+                </div>
+                <h2 class="font-display font-bold text-2xl text-slate-800 mb-2 group-hover:text-sky-600 transition-colors">
+                  Halaman Materi
+                </h2>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                  Simpan & pelajari rangkuman teks, dokumen file, audio MP3, video MP4, link YouTube, hingga kode HTML lengkap dengan Kalkulator Scientific.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sky-600 font-semibold text-sm">
+                <span>Buka Pustaka Materi</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+              </div>
+            </button>
+
+            <!-- Card 2: Halaman Tugas -->
+            <button onclick="navigateTo('tugas')" class="group text-left bg-white rounded-3xl p-6 sm:p-7 border border-amber-100 shadow-lg shadow-amber-100/50 hover:shadow-xl hover:shadow-amber-200/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md shadow-amber-200 group-hover:scale-110 group-hover:-rotate-3 transition-transform">
+                    <i class="fa-solid fa-list-check"></i>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-100">
+                    ${pendingTasks} Aktif
+                  </span>
+                </div>
+                <h2 class="font-display font-bold text-2xl text-slate-800 mb-2 group-hover:text-amber-600 transition-colors">
+                  Halaman Tugas
+                </h2>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                  Catat daftar tugas per mata pelajaran, pantau tanggal masuk & deadline, jenis tugas, serta lokasi pengumpulannya agar tidak terlewat.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-amber-600 font-semibold text-sm">
+                <span>Kelola Daftar Tugas</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+              </div>
+            </button>
+
+            <!-- Card 3: Halaman Study Plan -->
+            <button onclick="navigateTo('plan')" class="group text-left bg-white rounded-3xl p-6 sm:p-7 border border-emerald-100 shadow-lg shadow-emerald-100/50 hover:shadow-xl hover:shadow-emerald-200/60 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-2xl shadow-md shadow-emerald-200 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <i class="fa-solid fa-calendar-week"></i>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">
+                    ${pendingPlans} Jadwal
+                  </span>
+                </div>
+                <h2 class="font-display font-bold text-2xl text-slate-800 mb-2 group-hover:text-emerald-600 transition-colors">
+                  Halaman Study Plan
+                </h2>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                  Rencanakan sesi belajarmu secara teratur. Atur tanggal, topik materi yang ingin dipelajari, serta jam mulai dan jam selesai.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-emerald-600 font-semibold text-sm">
+                <span>Atur Jadwal Belajar</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+              </div>
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2: HALAMAN MATERI (14 TOMBOL KATEGORI HORIZONTAL MEMANJANG)
+    // -------------------------------------------------------------------------
+    function renderMateriCategoriesView() {
+      const materials = getMaterials();
+
+      const buttonsHtml = SUBJECTS.map((subj, idx) => {
+        const count = materials.filter(m => m.subjectId === subj.id).length;
+        return `
+          <button onclick="navigateTo('materi-subject', '${subj.id}')"
+            class="subject-btn w-full flex items-center justify-between p-4 sm:px-6 sm:py-4 rounded-2xl bg-white border ${subj.border} shadow-sm text-left group">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl ${subj.iconBg} text-white flex items-center justify-center text-xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-solid ${subj.icon}"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 group-hover:text-teal-700 transition-colors">
+                    ${subj.name}
+                  </h3>
+                  ${subj.hasCalc ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700"><i class="fa-solid fa-calculator mr-1"></i>Scientific Calc</span>` : ''}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 line-clamp-1">${subj.desc}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0 ml-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${subj.badge}">
+                ${count} Materi
+              </span>
+              <div class="w-8 h-8 rounded-xl bg-slate-50 group-hover:bg-teal-500 group-hover:text-white text-slate-400 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-6 animate-fade-in-up">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 p-6 rounded-3xl border border-white shadow-sm">
+            <div class="flex items-center gap-3.5">
+              <button onclick="navigateTo('home')" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0" title="Kembali ke Home">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Halaman Materi</h1>
+                <p class="text-xs sm:text-sm text-slate-500">Pilih salah satu dari 14 kategori pelajaran untuk membuka atau menyimpan materi.</p>
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-teal-700 bg-teal-50 px-3.5 py-2 rounded-xl border border-teal-100 self-start sm:self-center">
+              <i class="fa-solid fa-layer-group mr-1.5"></i>14 Mata Pelajaran
+            </div>
+          </div>
+
+          <!-- 14 Full-Width Horizontal Category Buttons -->
+          <div class="flex flex-col gap-3">
+            ${buttonsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2B: HALAMAN SPESIFIK MATA PELAJARAN (DAFTAR MATERI + KALKULATOR)
+    // -------------------------------------------------------------------------
+    function renderMateriSubjectView() {
+      const subject = SUBJECTS.find(s => s.id === state.selectedSubjectId) || SUBJECTS[0];
+      const materials = getMaterials()
+        .filter(m => m.subjectId === subject.id)
+        .sort((a, b) => b.createdAt - a.createdAt);
+
+      const typeMeta = {
+        text: { label: 'Teks / Catatan', icon: 'fa-align-left', color: 'bg-sky-100 text-sky-700' },
+        file: { label: 'Dokumen File', icon: 'fa-file-lines', color: 'bg-amber-100 text-amber-700' },
+        mp3: { label: 'Audio MP3', icon: 'fa-headphones', color: 'bg-purple-100 text-purple-700' },
+        mp4: { label: 'Video MP4', icon: 'fa-film', color: 'bg-rose-100 text-rose-700' },
+        link: { label: 'Link YouTube / Web', icon: 'fa-link', color: 'bg-red-100 text-red-700' },
+        html: { label: 'Kode HTML', icon: 'fa-code', color: 'bg-emerald-100 text-emerald-700' }
+      };
+
+      const listHtml = materials.length === 0
+        ? `
+          <div class="bg-white/80 rounded-3xl p-10 text-center border border-dashed border-slate-300">
+            <div class="w-16 h-16 rounded-3xl ${subject.bg} ${subject.text} mx-auto flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid ${subject.icon}"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-700 mb-1">Belum ada materi di ${subject.name}</h3>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+              Mulai simpan catatan, file PDF, rekaman MP3, video MP4, link YouTube, atau kode HTML pertamamu di sini!
+            </p>
+            <button onclick="navigateTo('materi-editor', '${subject.id}', null)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm shadow-md shadow-teal-200 transition">
+              <i class="fa-solid fa-plus"></i> Tambah Materi Pertama
+            </button>
+          </div>
+        `
+        : `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${materials.map(mat => {
+              const meta = typeMeta[mat.type] || typeMeta.text;
+              return `
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                  <div onclick="openMaterialViewer('${mat.id}')" class="cursor-pointer">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold ${meta.color}">
+                        <i class="fa-solid ${meta.icon}"></i> ${meta.label}
+                      </span>
+                      <span class="text-[11px] text-slate-400 font-medium">
+                        <i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(mat.dateSaved)}
+                      </span>
+                    </div>
+
+                    <!-- Nama Materi (Judul Utama) -->
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 group-hover:text-teal-600 transition-colors mb-1">
+                      ${escapeHtml(mat.title)}
+                    </h3>
+
+                    <!-- Nama Bab (Sub-judul dengan warna agak transparan / opacity 0.65) -->
+                    <p class="text-sm font-medium text-slate-700 opacity-65 mb-3">
+                      Bab: ${escapeHtml(mat.chapter || 'Umum')}
+                    </p>
+                  </div>
+
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <button onclick="openMaterialViewer('${mat.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-50 text-teal-700 hover:bg-teal-500 hover:text-white transition flex items-center gap-1.5">
+                      <i class="fa-solid fa-book-open"></i> Buka & Pelajari
+                    </button>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="navigateTo('materi-editor', '${subject.id}', '${mat.id}')" class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 flex items-center justify-center transition" title="Edit Materi">
+                        <i class="fa-solid fa-pen text-xs"></i>
+                      </button>
+                      <button onclick="deleteMaterial('${mat.id}')" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-500 hover:bg-rose-100 flex items-center justify-center transition" title="Hapus Materi">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+      return `
+        <div class="space-y-6 animate-fade-in-up">
+          <!-- Subject Header Banner -->
+          <div class="bg-white rounded-3xl p-6 border ${subject.border} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <button onclick="navigateTo('materi')" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0" title="Kembali ke Daftar Mapel">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl ${subject.iconBg} text-white flex items-center justify-center text-xl shadow-md shrink-0">
+                <i class="fa-solid ${subject.icon}"></i>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Kategori Materi</span>
+                <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">${subject.name}</h1>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              ${subject.hasCalc ? `
+                <button onclick="openCalculator()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-95 text-white font-semibold text-sm shadow-md shadow-indigo-200 flex items-center gap-2 transition">
+                  <i class="fa-solid fa-calculator"></i>
+                  <span>Kalkulator Scientific</span>
+                </button>
+              ` : ''}
+              <button onclick="navigateTo('materi-editor', '${subject.id}', null)" class="px-4 py-2.5 rounded-2xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm shadow-md shadow-teal-200 flex items-center gap-2 transition">
+                <i class="fa-solid fa-plus"></i>
+                <span>Tambah Materi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Materials List -->
+          ${listHtml}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2C: HALAMAN PENGEDITAN MATERI (SEBELUM DISIMPAN)
+    // -------------------------------------------------------------------------
+    function renderMateriEditorView(container) {
+      const subject = SUBJECTS.find(s => s.id === state.selectedSubjectId) || SUBJECTS[0];
+      const existing = state.editingMaterialId
+        ? getMaterials().find(m => m.id === state.editingMaterialId)
+        : null;
+
+      const selectedType = existing ? existing.type : 'text';
+      const nowPreview = formatIndonesianDateTimeNow().savedTimestamp;
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-6 animate-fade-in-up">
+          <!-- Editor Header -->
+          <div class="bg-white rounded-3xl p-6 border ${subject.border} shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <button onclick="navigateTo('materi-subject', '${subject.id}')" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">Halaman Pengeditan • ${subject.name}</span>
+                <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+                  ${existing ? 'Edit Materi Pembelajaran' : 'Buat Materi Pembelajaran Baru'}
+                </h1>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editor Form -->
+          <form id="material-editor-form" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-5">
+            <!-- Nama Materi -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                Nama Materi <span class="text-rose-500">*</span>
+                <span class="text-xs font-normal text-slate-400 ml-1">(Akan tampil sebagai Judul Materi utama)</span>
+              </label>
+              <input type="text" id="mat-title" required placeholder="Contoh: Hukum Newton tentang Gerak"
+                value="${existing ? escapeHtml(existing.title) : ''}"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-teal-400 focus:ring-4 focus:ring-teal-100 outline-none transition text-slate-800 font-medium" />
+            </div>
+
+            <!-- Nama Bab -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1.5">
+                Nama Bab <span class="text-rose-500">*</span>
+                <span class="text-xs font-normal text-slate-400 ml-1">(Akan tampil sebagai sub-judul agak transparan)</span>
+              </label>
+              <input type="text" id="mat-chapter" required placeholder="Contoh: Bab 3 - Dinamika Partikel"
+                value="${existing ? escapeHtml(existing.chapter) : ''}"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-teal-400 focus:ring-4 focus:ring-teal-100 outline-none transition text-slate-800" />
+            </div>
+
+            <!-- Jenis Materi Selector -->
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-2">Jenis Konten Materi</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                ${[
+                  { val: 'text', label: 'Teks / Catatan', icon: 'fa-align-left' },
+                  { val: 'file', label: 'File Dokumen', icon: 'fa-file-arrow-up' },
+                  { val: 'mp3', label: 'Audio MP3', icon: 'fa-music' },
+                  { val: 'mp4', label: 'Video MP4', icon: 'fa-video' },
+                  { val: 'link', label: 'Link YouTube/Web', icon: 'fa-link' },
+                  { val: 'html', label: 'Kode HTML', icon: 'fa-code' }
+                ].map(opt => `
+                  <label class="cursor-pointer">
+                    <input type="radio" name="mat-type" value="${opt.val}" class="peer hidden" ${selectedType === opt.val ? 'checked' : ''} onchange="updateEditorTypeFields()" />
+                    <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 peer-checked:bg-teal-50 peer-checked:border-teal-500 peer-checked:text-teal-800 text-slate-600 font-semibold text-xs sm:text-sm flex items-center gap-2 transition">
+                      <i class="fa-solid ${opt.icon} text-teal-600"></i>
+                      <span>${opt.label}</span>
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Dynamic Content Input Area -->
+            <div id="dynamic-editor-fields" class="pt-1"></div>
+
+            <!-- Tanggal Dimasukkan (Otomatis) -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+              <span><i class="fa-regular fa-clock text-teal-600 mr-1.5"></i>Tanggal Dimasukkan (Otomatis saat disimpan):</span>
+              <span class="font-bold text-slate-700">${existing ? escapeHtml(existing.dateSaved) : nowPreview}</span>
+            </div>
+
+            <!-- Submit / Cancel -->
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button type="button" onclick="navigateTo('materi-subject', '${subject.id}')" class="px-5 py-2.5 rounded-2xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                Batal
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-teal-500 to-emerald-500 hover:opacity-95 shadow-md shadow-teal-200 flex items-center gap-2 transition">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Materi</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      updateEditorTypeFields(existing);
+
+      document.getElementById('material-editor-form').onsubmit = async (e) => {
+        e.preventDefault();
+        await handleSaveMaterial(subject.id, existing);
+      };
+    }
+
+    function updateEditorTypeFields(existing = null) {
+      if (!existing && state.editingMaterialId) {
+        existing = getMaterials().find(m => m.id === state.editingMaterialId) || null;
+      }
+      const checkedRadio = document.querySelector('input[name="mat-type"]:checked');
+      const type = checkedRadio ? checkedRadio.value : 'text';
+      const wrapper = document.getElementById('dynamic-editor-fields');
+
+      if (type === 'text') {
+        wrapper.innerHTML = `
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Isi Catatan / Rangkuman Teks</label>
+          <textarea id="mat-text-content" rows="8" required placeholder="Tulis catatan pelajaran, rumus penting, atau rangkuman materi di sini..."
+            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-teal-400 focus:ring-4 focus:ring-teal-100 outline-none transition text-slate-800 leading-relaxed">${existing && existing.type === 'text' ? escapeHtml(existing.content) : ''}</textarea>
+        `;
+      } else if (type === 'file') {
+        wrapper.innerHTML = `
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Pilih File Dokumen (PDF, DOCX, PPTX, Gambar, dll)</label>
+          <input type="file" id="mat-file-input" ${existing && existing.type === 'file' ? '' : 'required'}
+            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-teal-500 file:text-white hover:file:bg-teal-600 cursor-pointer" />
+          ${existing && existing.type === 'file' ? `<p class="text-xs text-teal-600 mt-1.5"><i class="fa-solid fa-paperclip mr-1"></i>File tersimpan saat ini: <strong>${escapeHtml(existing.fileName)}</strong> (biarkan kosong jika tidak ingin mengganti)</p>` : ''}
+        `;
+      } else if (type === 'mp3') {
+        wrapper.innerHTML = `
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Unggah File Audio (.mp3 / audio)</label>
+          <input type="file" id="mat-file-input" accept="audio/*,.mp3" ${existing && existing.type === 'mp3' ? '' : 'required'}
+            class="w-full px-4 py-3 rounded-2xl bg-purple-50/50 border border-dashed border-purple-300 text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-purple-500 file:text-white hover:file:bg-purple-600 cursor-pointer" />
+          ${existing && existing.type === 'mp3' ? `<p class="text-xs text-purple-600 mt-1.5"><i class="fa-solid fa-music mr-1"></i>Audio tersimpan saat ini: <strong>${escapeHtml(existing.fileName)}</strong></p>` : ''}
+        `;
+      } else if (type === 'mp4') {
+        wrapper.innerHTML = `
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Unggah File Video (.mp4 / video)</label>
+          <input type="file" id="mat-file-input" accept="video/*,.mp4" ${existing && existing.type === 'mp4' ? '' : 'required'}
+            class="w-full px-4 py-3 rounded-2xl bg-rose-50/50 border border-dashed border-rose-300 text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-500 file:text-white hover:file:bg-rose-600 cursor-pointer" />
+          ${existing && existing.type === 'mp4' ? `<p class="text-xs text-rose-600 mt-1.5"><i class="fa-solid fa-video mr-1"></i>Video tersimpan saat ini: <strong>${escapeHtml(existing.fileName)}</strong></p>` : ''}
+        `;
+      } else if (type === 'link') {
+        wrapper.innerHTML = `
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Masukkan URL Link YouTube / Google Drive / Website</label>
+          <input type="url" id="mat-link-input" required placeholder="https://www.youtube.com/watch?v=... atau https://..."
+            value="${existing && existing.type === 'link' ? escapeHtml(existing.content) : ''}"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-teal-400 focus:ring-4 focus:ring-teal-100 outline-none transition text-slate-800" />
+          <p class="text-xs text-slate-400 mt-1.5"><i class="fa-brands fa-youtube text-rose-500 mr-1"></i>Link YouTube akan otomatis diputar langsung di dalam halaman belajar!</p>
+        `;
+      } else if (type === 'html') {
+        wrapper.innerHTML = `
+          <label class="block text-sm font-bold text-slate-700 mb-1.5">Masukkan Kode HTML Interaktif</label>
+          <textarea id="mat-html-input" rows="8" required placeholder="<h1>Catatan Interaktif</h1>&#10;<p>Tulis kode HTML di sini untuk dirender langsung...</p>"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-900 text-emerald-300 font-mono text-xs sm:text-sm border border-slate-700 focus:border-teal-400 outline-none transition">${existing && existing.type === 'html' ? escapeHtml(existing.content) : ''}</textarea>
+        `;
+      }
+    }
+
+    async function handleSaveMaterial(subjectId, existing) {
+      const title = document.getElementById('mat-title').value.trim();
+      const chapter = document.getElementById('mat-chapter').value.trim();
+      const type = document.querySelector('input[name="mat-type"]:checked').value;
+
+      if (!title || !chapter) {
+        showToast('Nama Materi dan Nama Bab wajib diisi!', 'error');
+        return;
+      }
+
+      const id = existing ? existing.id : 'mat_' + Date.now();
+      const nowInfo = formatIndonesianDateTimeNow();
+      const dateSaved = existing ? existing.dateSaved : nowInfo.savedTimestamp;
+      const createdAt = existing ? existing.createdAt : Date.now();
+
+      let content = '';
+      let fileName = existing ? existing.fileName || '' : '';
+      let fileType = existing ? existing.fileType || '' : '';
+
+      if (type === 'text') {
+        content = document.getElementById('mat-text-content').value;
+      } else if (type === 'link') {
+        content = document.getElementById('mat-link-input').value.trim();
+      } else if (type === 'html') {
+        content = document.getElementById('mat-html-input').value;
+      } else if (type === 'file' || type === 'mp3' || type === 'mp4') {
+        const fileInput = document.getElementById('mat-file-input');
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          fileName = file.name;
+          fileType = file.type;
+          await saveFileToDB(id, file, fileName, fileType);
+        } else if (!existing || existing.type !== type) {
+          showToast('Silakan pilih file terlebih dahulu!', 'error');
+          return;
+        }
+      }
+
+      const materials = getMaterials();
+      const newRecord = {
+        id,
+        subjectId,
+        title,
+        chapter,
+        type,
+        content,
+        fileName,
+        fileType,
+        dateSaved,
+        createdAt
+      };
+
+      if (existing) {
+        const idx = materials.findIndex(m => m.id === existing.id);
+        if (idx !== -1) materials[idx] = newRecord;
+      } else {
+        materials.push(newRecord);
+      }
+
+      setMaterials(materials);
+      showToast(existing ? 'Materi berhasil diperbarui!' : 'Materi berhasil disimpan!');
+      navigateTo('materi-subject', subjectId);
+    }
+
+    function deleteMaterial(materialId) {
+      showConfirm(
+        'Hapus Materi?',
+        'Materi yang sudah dihapus tidak dapat dikembalikan lagi.',
+        async () => {
+          const materials = getMaterials().filter(m => m.id !== materialId);
+          setMaterials(materials);
+          await deleteFileFromDB(materialId);
+          showToast('Materi telah dihapus.');
+          renderApp();
+        }
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // MATERIAL VIEWER MODAL (MEMBUKA KEMBALI SEMUA JENIS MATERI)
+    // -------------------------------------------------------------------------
+    function extractYouTubeEmbedUrl(url) {
+      try {
+        const parsed = new URL(url);
+        let videoId = '';
+        if (parsed.hostname.includes('youtu.be')) {
+          videoId = parsed.pathname.slice(1);
+        } else if (parsed.hostname.includes('youtube.com')) {
+          if (parsed.pathname.startsWith('/embed/')) {
+            return url;
+          }
+          videoId = parsed.searchParams.get('v');
+        }
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function openMaterialViewer(materialId) {
+      const mat = getMaterials().find(m => m.id === materialId);
+      if (!mat) return;
+
+      const modal = document.getElementById('viewer-modal');
+      const badge = document.getElementById('viewer-badge');
+      const dateEl = document.getElementById('viewer-date');
+      const titleEl = document.getElementById('viewer-title');
+      const chapterEl = document.getElementById('viewer-chapter');
+      const bodyEl = document.getElementById('viewer-body');
+      const editBtn = document.getElementById('viewer-edit-btn');
+
+      const labels = {
+        text: 'Teks / Catatan',
+        file: 'Dokumen File',
+        mp3: 'Audio MP3',
+        mp4: 'Video MP4',
+        link: 'Link Referensi',
+        html: 'Halaman HTML'
+      };
+
+      badge.textContent = labels[mat.type] || 'Materi';
+      dateEl.innerHTML = `<i class="fa-regular fa-clock mr-1"></i>Dimasukkan: ${escapeHtml(mat.dateSaved)}`;
+      titleEl.textContent = mat.title;
+      chapterEl.textContent = `Bab: ${mat.chapter}`;
+
+      editBtn.onclick = () => {
+        closeViewerModal();
+        navigateTo('materi-editor', mat.subjectId, mat.id);
+      };
+
+      bodyEl.innerHTML = `<div class="py-10 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><p class="text-sm">Memuat materi...</p></div>`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (mat.type === 'text') {
+        bodyEl.innerHTML = `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/70 text-slate-800 whitespace-pre-wrap leading-relaxed text-sm sm:text-base">
+            ${escapeHtml(mat.content)}
+          </div>
+        `;
+      } else if (mat.type === 'link') {
+        const ytEmbed = extractYouTubeEmbedUrl(mat.content);
+        if (ytEmbed) {
+          bodyEl.innerHTML = `
+            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-md">
+              <iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+              <span class="truncate text-slate-600 mr-3">${escapeHtml(mat.content)}</span>
+              <a href="${escapeHtml(mat.content)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-500 text-white font-bold shrink-0 hover:bg-rose-600 transition">
+                Buka di Tab Baru <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          `;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="p-6 rounded-3xl bg-sky-50 border border-sky-200 text-center space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-sky-500 text-white mx-auto flex items-center justify-center text-2xl shadow-md">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-slate-800">Tautan Belajar Eksternal</h4>
+                <p class="text-xs sm:text-sm text-slate-500 break-all mt-1">${escapeHtml(mat.content)}</p>
+              </div>
+              <a href="${escapeHtml(mat.content)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md transition">
+                <span>Buka Tautan Sekarang</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          `;
+        }
+      } else if (mat.type === 'html') {
+        const blob = new Blob([mat.content], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        state.activeObjectUrls.push(url);
+        bodyEl.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-inner">
+            <iframe src="${url}" sandbox="allow-scripts" class="w-full h-[420px] border-0"></iframe>
+          </div>
+        `;
+      } else if (mat.type === 'mp3' || mat.type === 'mp4' || mat.type === 'file') {
+        const stored = await getFileFromDB(mat.id);
+        if (!stored || !stored.blob) {
+          bodyEl.innerHTML = `<div class="p-6 rounded-2xl bg-rose-50 text-rose-700 text-sm text-center">File tidak ditemukan di penyimpanan browser. Silakan unggah ulang melalui tombol Edit.</div>`;
+          return;
+        }
+        const url = URL.createObjectURL(stored.blob);
+        state.activeObjectUrls.push(url);
+
+        if (mat.type === 'mp3') {
+          bodyEl.innerHTML = `
+            <div class="p-6 rounded-3xl bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200 text-center space-y-4">
+              <div class="w-16 h-16 rounded-full bg-purple-500 text-white mx-auto flex items-center justify-center text-2xl shadow-lg animate-bounce-soft">
+                <i class="fa-solid fa-headphones"></i>
+              </div>
+              <p class="font-bold text-slate-800 text-sm">${escapeHtml(stored.fileName)}</p>
+              <audio controls class="w-full max-w-lg mx-auto">
+                <source src="${url}" type="${stored.fileType || 'audio/mpeg'}">
+                Browser kamu tidak mendukung pemutar audio.
+              </audio>
+            </div>
+          `;
+        } else if (mat.type === 'mp4') {
+          bodyEl.innerHTML = `
+            <div class="rounded-2xl overflow-hidden bg-black shadow-lg">
+              <video controls class="w-full max-h-[450px] mx-auto">
+                <source src="${url}" type="${stored.fileType || 'video/mp4'}">
+                Browser kamu tidak mendukung pemutar video.
+              </video>
+            </div>
+            <p class="text-xs text-slate-500 text-center">File: <strong>${escapeHtml(stored.fileName)}</strong></p>
+          `;
+        } else {
+          // Generic file (PDF, image, etc.)
+          const isPdf = (stored.fileType || '').includes('pdf') || stored.fileName.toLowerCase().endsWith('.pdf');
+          const isImg = (stored.fileType || '').startsWith('image/');
+          let previewHtml = '';
+          if (isPdf) {
+            previewHtml = `<iframe src="${url}" class="w-full h-[420px] rounded-2xl border border-slate-200"></iframe>`;
+          } else if (isImg) {
+            previewHtml = `<img src="${url}" alt="${escapeHtml(stored.fileName)}" class="max-h-[420px] mx-auto rounded-2xl shadow-sm" />`;
+          }
+          bodyEl.innerHTML = `
+            ${previewHtml}
+            <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-slate-800 text-sm break-all">${escapeHtml(stored.fileName)}</p>
+                  <p class="text-xs text-slate-500">Klik tombol di samping untuk mengunduh atau membuka file.</p>
+                </div>
+              </div>
+              <a href="${url}" download="${escapeHtml(stored.fileName)}" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0 transition">
+                <i class="fa-solid fa-download mr-1.5"></i>Unduh File
+              </a>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function closeViewerModal() {
+      const modal = document.getElementById('viewer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('viewer-body').innerHTML = '';
+      cleanupObjectUrls();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 3: HALAMAN TUGAS (14 KATEGORI SAMA PERSIS + FORM TUGAS PER MAPEL)
+    // -------------------------------------------------------------------------
+    function renderTugasCategoriesView() {
+      const tasks = getTasks();
+
+      const buttonsHtml = SUBJECTS.map((subj, idx) => {
+        const subjTasks = tasks.filter(t => t.subjectId === subj.id);
+        const activeCount = subjTasks.filter(t => !t.completed).length;
+        return `
+          <button onclick="navigateTo('tugas-subject', '${subj.id}')"
+            class="subject-btn w-full flex items-center justify-between p-4 sm:px-6 sm:py-4 rounded-2xl bg-white border ${subj.border} shadow-sm text-left group">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl ${subj.iconBg} text-white flex items-center justify-center text-xl shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                <i class="fa-solid ${subj.icon}"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 group-hover:text-amber-600 transition-colors">
+                    ${subj.name}
+                  </h3>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500">Klik untuk mencatat & memantau tugas ${subj.name}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0 ml-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${activeCount > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-500'}">
+                ${activeCount} Belum Selesai
+              </span>
+              <div class="w-8 h-8 rounded-xl bg-slate-50 group-hover:bg-amber-500 group-hover:text-white text-slate-400 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-6 animate-fade-in-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 p-6 rounded-3xl border border-white shadow-sm">
+            <div class="flex items-center gap-3.5">
+              <button onclick="navigateTo('home')" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Halaman Tugas</h1>
+                <p class="text-xs sm:text-sm text-slate-500">Pilih kategori pelajaran untuk menambahkan tugas baru dan memantau deadline.</p>
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-amber-700 bg-amber-50 px-3.5 py-2 rounded-xl border border-amber-100 self-start sm:self-center">
+              <i class="fa-solid fa-clipboard-list mr-1.5"></i>14 Mata Pelajaran
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            ${buttonsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTugasSubjectView() {
+      const subject = SUBJECTS.find(s => s.id === state.selectedSubjectId) || SUBJECTS[0];
+      const tasks = getTasks()
+        .filter(t => t.subjectId === subject.id)
+        .sort((a, b) => (a.completed === b.completed ? a.deadline.localeCompare(b.deadline) : a.completed ? 1 : -1));
+
+      const todayIso = new Date().toISOString().split('T')[0];
+
+      const tasksListHtml = tasks.length === 0
+        ? `
+          <div class="bg-white/80 rounded-3xl p-8 text-center border border-dashed border-slate-300">
+            <p class="text-sm text-slate-500">Belum ada tugas untuk mata pelajaran <strong>${subject.name}</strong>. Yeay, santai dulu atau catat tugas baru di atas!</p>
+          </div>
+        `
+        : `
+          <div class="space-y-3">
+            ${tasks.map(task => `
+              <div class="bg-white rounded-3xl p-5 border ${task.completed ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200/80'} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+                <div class="flex items-start gap-3.5">
+                  <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTaskComplete('${task.id}')"
+                    class="mt-1 w-5 h-5 rounded-lg accent-emerald-500 cursor-pointer shrink-0" />
+                  <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-display font-bold text-lg ${task.completed ? 'line-through text-slate-400' : 'text-slate-800'}">
+                        ${escapeHtml(task.name)}
+                      </h3>
+                      <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        ${escapeHtml(task.taskType)}
+                      </span>
+                      ${task.completed
+                        ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700">Selesai</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">Belum Selesai</span>`
+                      }
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                      <span><i class="fa-regular fa-calendar-plus text-teal-600 mr-1"></i>Masuk: <strong>${formatDateIndo(task.dateAssigned)}</strong></span>
+                      <span><i class="fa-regular fa-calendar-xmark text-rose-500 mr-1"></i>Deadline: <strong class="text-rose-600">${formatDateIndo(task.deadline)}</strong></span>
+                      <span><i class="fa-solid fa-paper-plane text-sky-500 mr-1"></i>Kumpul di: <strong>${escapeHtml(task.submissionPlace)}</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <button onclick="deleteTask('${task.id}')" class="self-end sm:self-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                  <i class="fa-solid fa-trash-can"></i> Hapus
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+      return `
+        <div class="space-y-6 animate-fade-in-up">
+          <!-- Header -->
+          <div class="bg-white rounded-3xl p-6 border ${subject.border} shadow-sm flex items-center gap-4">
+            <button onclick="navigateTo('tugas')" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl ${subject.iconBg} text-white flex items-center justify-center text-xl shadow-md shrink-0">
+              <i class="fa-solid ${subject.icon}"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Daftar Tugas Pelajaran</span>
+              <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">${subject.name}</h1>
+            </div>
+          </div>
+
+          <!-- Form Tambah Tugas -->
+          <form onsubmit="handleAddTask(event, '${subject.id}')" class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-4">
+            <h2 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-circle-plus text-amber-500"></i> Tambah Tugas Baru
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Nama Tugas (ketik) -->
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Tugas <span class="text-rose-500">*</span></label>
+                <input type="text" id="task-name" required placeholder="Contoh: Laporan Praktikum Titrasi Asam Basa"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-100 outline-none text-sm" />
+              </div>
+
+              <!-- Tanggal Dimasukkan (memilih date picker) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Dimasukkan (Pilih Tanggal) <span class="text-rose-500">*</span></label>
+                <input type="date" id="task-assigned" required value="${todayIso}"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-100 outline-none text-sm cursor-pointer" />
+              </div>
+
+              <!-- Tanggal Deadline (memilih date picker) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Deadline (Pilih Tanggal) <span class="text-rose-500">*</span></label>
+                <input type="date" id="task-deadline" required value="${todayIso}"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-rose-400 focus:ring-4 focus:ring-rose-100 outline-none text-sm cursor-pointer" />
+              </div>
+
+              <!-- Jenis Tugas (ketik) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Jenis Tugas <span class="text-rose-500">*</span></label>
+                <input type="text" id="task-type" required placeholder="Contoh: PR, Praktikum, Makalah, Proyek"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-100 outline-none text-sm" />
+              </div>
+
+              <!-- Dimana Pengumpulannya (ketik) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Dimana Pengumpulannya <span class="text-rose-500">*</span></label>
+                <input type="text" id="task-place" required placeholder="Contoh: Google Classroom, Meja Guru, Email"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-amber-400 focus:ring-4 focus:ring-amber-100 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button type="submit" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-amber-200 flex items-center gap-2 transition">
+                <i class="fa-solid fa-plus"></i> Simpan Tugas
+              </button>
+            </div>
+          </form>
+
+          <!-- Daftar Tugas -->
+          <div class="space-y-3">
+            <h2 class="font-display font-bold text-lg text-slate-700 px-1">Daftar Tugas Tersimpan (${tasks.length})</h2>
+            ${tasksListHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddTask(e, subjectId) {
+      e.preventDefault();
+      const name = document.getElementById('task-name').value.trim();
+      const dateAssigned = document.getElementById('task-assigned').value;
+      const deadline = document.getElementById('task-deadline').value;
+      const taskType = document.getElementById('task-type').value.trim();
+      const submissionPlace = document.getElementById('task-place').value.trim();
+
+      if (!name || !dateAssigned || !deadline || !taskType || !submissionPlace) {
+        showToast('Harap lengkapi semua kolom tugas!', 'error');
+        return;
+      }
+
+      const tasks = getTasks();
+      tasks.push({
+        id: 'task_' + Date.now(),
+        subjectId,
+        name,
+        dateAssigned,
+        deadline,
+        taskType,
+        submissionPlace,
+        completed: false
+      });
+
+      setTasks(tasks);
+      showToast('Tugas baru berhasil ditambahkan!');
+      renderApp();
+    }
+
+    function toggleTaskComplete(taskId) {
+      const tasks = getTasks();
+      const idx = tasks.findIndex(t => t.id === taskId);
+      if (idx !== -1) {
+        tasks[idx].completed = !tasks[idx].completed;
+        setTasks(tasks);
+        showToast(tasks[idx].completed ? 'Mantap! Tugas ditandai selesai 🎉' : 'Status tugas dikembalikan ke belum selesai.');
+        renderApp();
+      }
+    }
+
+    function deleteTask(taskId) {
+      showConfirm('Hapus Tugas?', 'Yakin ingin menghapus tugas ini dari daftar?', () => {
+        const tasks = getTasks().filter(t => t.id !== taskId);
+        setTasks(tasks);
+        showToast('Tugas berhasil dihapus.');
+        renderApp();
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 4: HALAMAN STUDY PLAN
+    // -------------------------------------------------------------------------
+    function calculateDurationLabel(startTime, endTime) {
+      if (!startTime || !endTime) return '';
+      const [sh, sm] = startTime.split(':').map(Number);
+      const [eh, em] = endTime.split(':').map(Number);
+      let diff = (eh * 60 + em) - (sh * 60 + sm);
+      if (diff <= 0) return 'Waktu selesai lebih awal/sama';
+      const hours = Math.floor(diff / 60);
+      const mins = diff % 60;
+      if (hours > 0 && mins > 0) return `${hours} jam ${mins} menit`;
+      if (hours > 0) return `${hours} jam`;
+      return `${mins} menit`;
+    }
+
+    function renderStudyPlanView() {
+      const plans = getPlans().sort((a, b) => {
+        const cmpDate = a.date.localeCompare(b.date);
+        return cmpDate !== 0 ? cmpDate : a.startTime.localeCompare(b.startTime);
+      });
+
+      const todayIso = new Date().toISOString().split('T')[0];
+
+      const plansHtml = plans.length === 0
+        ? `
+          <div class="bg-white/80 rounded-3xl p-10 text-center border border-dashed border-slate-300">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 mx-auto flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-700">Belum ada Study Plan</h3>
+            <p class="text-sm text-slate-500">Buat jadwal belajar pertamamu di atas agar belajar lebih terarah!</p>
+          </div>
+        `
+        : `
+          <div class="space-y-3">
+            ${plans.map(plan => {
+              const duration = calculateDurationLabel(plan.startTime, plan.endTime);
+              return `
+                <div class="bg-white rounded-3xl p-5 border ${plan.completed ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200/80'} shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all">
+                  <div class="flex items-start gap-3.5">
+                    <input type="checkbox" ${plan.completed ? 'checked' : ''} onchange="togglePlanComplete('${plan.id}')"
+                      class="mt-1 w-5 h-5 rounded-lg accent-emerald-500 cursor-pointer shrink-0" />
+                    <div class="space-y-1.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-xl text-xs font-bold bg-teal-50 text-teal-700 border border-teal-100">
+                          <i class="fa-regular fa-calendar mr-1"></i>${formatDateIndo(plan.date)}
+                        </span>
+                        <span class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 font-mono">
+                          <i class="fa-regular fa-clock mr-1"></i>${escapeHtml(plan.startTime)} - ${escapeHtml(plan.endTime)} WIB
+                        </span>
+                        ${duration ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600">${duration}</span>` : ''}
+                      </div>
+
+                      <h3 class="font-display font-bold text-lg ${plan.completed ? 'line-through text-slate-400' : 'text-slate-800'}">
+                        ${escapeHtml(plan.topic)}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <button onclick="deletePlan('${plan.id}')" class="self-end sm:self-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                    <i class="fa-solid fa-trash-can"></i> Hapus
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+      return `
+        <div class="space-y-6 animate-fade-in-up">
+          <!-- Header -->
+          <div class="bg-white/90 p-6 rounded-3xl border border-white shadow-sm flex items-center gap-3.5">
+            <button onclick="navigateTo('home')" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition shrink-0">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div>
+              <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Halaman Study Plan</h1>
+              <p class="text-xs sm:text-sm text-slate-500">Rencanakan tanggal, materi yang ingin dipelajari, serta jam mulai dan selesai belajarmu.</p>
+            </div>
+          </div>
+
+          <!-- Form Study Plan -->
+          <form onsubmit="handleAddPlan(event)" class="bg-white rounded-3xl p-6 sm:p-7 border border-emerald-100 shadow-sm space-y-4">
+            <h2 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-sparkles text-emerald-500"></i> Buat Rencana Belajar Baru
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Tanggal Ingin Belajar -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Belajar <span class="text-rose-500">*</span></label>
+                <input type="date" id="plan-date" required value="${todayIso}"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 outline-none text-sm cursor-pointer" />
+              </div>
+
+              <!-- Jam Mulai -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Jam Mulai <span class="text-rose-500">*</span></label>
+                <input type="time" id="plan-start" required value="19:00"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 outline-none text-sm cursor-pointer" />
+              </div>
+
+              <!-- Jam Selesai -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Jam Selesai <span class="text-rose-500">*</span></label>
+                <input type="time" id="plan-end" required value="20:30"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 outline-none text-sm cursor-pointer" />
+              </div>
+
+              <!-- Materi yang Ingin Dipelajari -->
+              <div class="sm:col-span-2 lg:col-span-4">
+                <label class="block text-xs font-bold text-slate-600 mb-1">Materi yang Ingin Dipelajari <span class="text-rose-500">*</span></label>
+                <input type="text" id="plan-topic" required placeholder="Contoh: Matematika - Latihan Soal Trigonometri & Fisika Bab Fluida"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-emerald-400 focus:ring-4 focus:ring-emerald-100 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button type="submit" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-95 text-white font-bold text-sm shadow-md shadow-emerald-200 flex items-center gap-2 transition">
+                <i class="fa-solid fa-calendar-check"></i> Simpan Jadwal Belajar
+              </button>
+            </div>
+          </form>
+
+          <!-- Daftar Study Plan -->
+          <div class="space-y-3">
+            <h2 class="font-display font-bold text-lg text-slate-700 px-1">Jadwal Belajar Raja (${plans.length})</h2>
+            ${plansHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddPlan(e) {
+      e.preventDefault();
+      const date = document.getElementById('plan-date').value;
+      const startTime = document.getElementById('plan-start').value;
+      const endTime = document.getElementById('plan-end').value;
+      const topic = document.getElementById('plan-topic').value.trim();
+
+      if (!date || !startTime || !endTime || !topic) {
+        showToast('Mohon lengkapi tanggal, jam, dan materi belajar!', 'error');
+        return;
+      }
+
+      const plans = getPlans();
+      plans.push({
+        id: 'plan_' + Date.now(),
+        date,
+        startTime,
+        endTime,
+        topic,
+        completed: false
+      });
+
+      setPlans(plans);
+      showToast('Jadwal Study Plan berhasil ditambahkan!');
+      renderApp();
+    }
+
+    function togglePlanComplete(planId) {
+      const plans = getPlans();
+      const idx = plans.findIndex(p => p.id === planId);
+      if (idx !== -1) {
+        plans[idx].completed = !plans[idx].completed;
+        setPlans(plans);
+        showToast(plans[idx].completed ? 'Hebat! Sesi belajar selesai 🎯' : 'Status jadwal diperbarui.');
+        renderApp();
+      }
+    }
+
+    function deletePlan(planId) {
+      showConfirm('Hapus Jadwal Belajar?', 'Yakin ingin menghapus rencana belajar ini?', () => {
+        const plans = getPlans().filter(p => p.id !== planId);
+        setPlans(plans);
+        showToast('Jadwal belajar dihapus.');
+        renderApp();
+      });
+    }
+
+    // =========================================================================
+    // 7. SCIENTIFIC CALCULATOR ENGINE (MATEMATIKA, FISIKA, KIMIA)
+    // =========================================================================
+    let calcState = {
+      expression: '',
+      lastAns: 0,
+      isDegree: true,
+      history: []
+    };
+
+    function openCalculator() {
+      const modal = document.getElementById('calc-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateCalcUI();
+    }
+
+    function closeCalculator() {
+      const modal = document.getElementById('calc-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleCalcMode() {
+      calcState.isDegree = !calcState.isDegree;
+      document.getElementById('calc-mode-btn').textContent = calcState.isDegree ? 'DEG' : 'RAD';
+    }
+
+    function calcInsert(token) {
+      calcState.expression += token;
+      updateCalcUI();
+    }
+
+    function calcClear() {
+      calcState.expression = '';
+      document.getElementById('calc-display').textContent = '0';
+      document.getElementById('calc-expression').textContent = '';
+    }
+
+    function calcBackspace() {
+      calcState.expression = calcState.expression.slice(0, -1);
+      updateCalcUI();
+    }
+
+    function calcUseAns() {
+      calcState.expression += String(calcState.lastAns);
+      updateCalcUI();
+    }
+
+    function updateCalcUI() {
+      document.getElementById('calc-expression').textContent = calcState.expression || ' ';
+    }
+
+    function factorial(n) {
+      if (n < 0 || !Number.isInteger(n)) return NaN;
+      if (n > 170) return Infinity;
+      let res = 1;
+      for (let i = 2; i <= n; i++) res *= i;
+      return res;
+    }
+
+    function calcEvaluate() {
+      const raw = calcState.expression.trim();
+      if (!raw) return;
+
+      try {
+        // Auto close unclosed parentheses
+        const openCount = (raw.match(/\(/g) || []).length;
+        const closeCount = (raw.match(/\)/g) || []).length;
+        let expr = raw + ')'.repeat(Math.max(0, openCount - closeCount));
+
+        // Replace factorial patterns like 5! or (2+3)!
+        expr = expr.replace(/(\d+(?:\.\d+)?|\([^()]+\))!/g, 'fact($1)');
+
+        // Replace constants & functions safely
+        expr = expr
+          .replace(/\bpi\b/g, 'Math.PI')
+          .replace(/\be\b/g, 'Math.E')
+          .replace(/\^/g, '**')
+          .replace(/sqrt\(/g, 'Math.sqrt(')
+          .replace(/log\(/g, 'Math.log10(')
+          .replace(/ln\(/g, 'Math.log(')
+          .replace(/asin\(/g, 'scAsin(')
+          .replace(/acos\(/g, 'scAcos(')
+          .replace(/atan\(/g, 'scAtan(')
+          .replace(/\bsin\(/g, 'scSin(')
+          .replace(/\bcos\(/g, 'scCos(')
+          .replace(/\btan\(/g, 'scTan(');
+
+        const toRad = (x) => (calcState.isDegree ? (x * Math.PI) / 180 : x);
+        const fromRad = (x) => (calcState.isDegree ? (x * 180) / Math.PI : x);
+
+        const scSin = (x) => Math.sin(toRad(x));
+        const scCos = (x) => Math.cos(toRad(x));
+        const scTan = (x) => {
+          if (calcState.isDegree && Math.abs(x % 180) === 90) return NaN;
+          return Math.tan(toRad(x));
+        };
+        const scAsin = (x) => fromRad(Math.asin(x));
+        const scAcos = (x) => fromRad(Math.acos(x));
+        const scAtan = (x) => fromRad(Math.atan(x));
+        const fact = factorial;
+
+        // Validate allowed characters only
+        const sanitizedCheck = expr.replace(/Math\.(PI|E|sqrt|log10|log)|sc(Sin|Cos|Tan|Asin|Acos|Atan)|fact/g, '');
+        if (/[^0-9+\-*/().\s*]/.test(sanitizedCheck)) {
+          throw new Error('Invalid expression');
+        }
+
+        const fn = new Function('scSin', 'scCos', 'scTan', 'scAsin', 'scAcos', 'scAtan', 'fact', `return (${expr});`);
+        const result = fn(scSin, scCos, scTan, scAsin, scAcos, scAtan, fact);
+
+        if (typeof result !== 'number' || Number.isNaN(result)) {
+          document.getElementById('calc-display').textContent = 'Error';
+          return;
+        }
+
+        const formatted = Number.isInteger(result)
+          ? String(result)
+          : String(parseFloat(result.toPrecision(10)));
+
+        calcState.lastAns = parseFloat(formatted);
+        document.getElementById('calc-history-preview').textContent = `${raw} =`;
+        document.getElementById('calc-display').textContent = formatted;
+
+        calcState.history.unshift({ expr: raw, res: formatted });
+        if (calcState.history.length > 6) calcState.history.pop();
+        renderCalcHistory();
+
+        calcState.expression = formatted;
+      } catch {
+        document.getElementById('calc-display').textContent = 'Syntax Error';
+      }
+    }
+
+    function renderCalcHistory() {
+      const listEl = document.getElementById('calc-history-list');
+      if (calcState.history.length === 0) return;
+      listEl.innerHTML = calcState.history.map(item => `
+        <button onclick="calcInsert('${item.res}')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-teal-100 text-slate-700 font-mono text-[11px] shrink-0 transition" title="${escapeHtml(item.expr)}">
+          =${escapeHtml(item.res)}
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initIndexedDB();
+      updateNavbarActive();
+      renderApp();
+      startLiveClock();
+    });
+  </script>
+</body>
+</html>
